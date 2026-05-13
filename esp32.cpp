@@ -1,5 +1,13 @@
 #include <Arduino.h>
 #include <WiFi.h>
+#include <DHT.h>
+
+#define DHTPIN 4
+#define DHTTYPE DHT22
+
+DHT dht(DHTPIN, DHTTYPE);
+float humidity = 0.0;
+float temperature = 0.0;
 
 void setup() 
 {
@@ -8,6 +16,7 @@ void setup()
     const char* ssid = "Souza";
     const char* password = "Souza2401";
 
+    dht.begin();
     WiFi.begin(ssid, password);
 
     while (WiFi.status() != WL_CONNECTED) {
@@ -16,10 +25,20 @@ void setup()
     }
 
     Serial.println("Connected to WiFi");
+
 }
 
 void loop() 
 {
-    Serial.println("IP Address: " + WiFi.localIP().toString());
     delay(1000);
+    Serial.println("IP Address: " + WiFi.localIP().toString());
+
+    delay(1000);
+    temperature = dht.readTemperature();
+    humidity = dht.readHumidity();
+
+    Serial.println("Temperature:" + String(temperature) + " Celsius");
+    Serial.println("Humidity:" + String(humidity) + "%");
+
+    
 }
