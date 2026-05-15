@@ -28,7 +28,7 @@ void httpPost(String url, String data)
 
 void setup() 
 {
-    Serial.begin(115200);
+    Serial.begin(921600);
     Serial.println("Hello, ESP32!");
     const char* ssid = "Souza";
     const char* password = "Souza2401";
@@ -58,6 +58,6 @@ void loop()
     Serial.println("Humidity:" + String(humidity) + "%");
 
     String jsonData = "{\"temperature\":" + String(temperature) + ",\"humidity\":" + String(humidity) + "}";
-    httpPost("http://yourserver.com/api/data", jsonData);
+    httpPost("http://192.168.0.152:8080", jsonData);
 
 }
